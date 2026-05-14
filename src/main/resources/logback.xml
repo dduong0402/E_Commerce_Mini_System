@@ -1,0 +1,21 @@
+<configuration>
+
+    <!-- In log ra console -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- Định dạng: [thời gian] [level] [tên class] - message -->
+            <pattern>%d{HH:mm:ss} [%-5level] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Tắt log thừa của Hibernate (chỉ hiện WARNING trở lên) -->
+    <logger name="org.hibernate" level="WARN"/>
+
+    <!-- Log của project mình: hiện từ DEBUG trở lên -->
+    <logger name="org.example" level="DEBUG"/>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+</configuration>
